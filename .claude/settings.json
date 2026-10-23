@@ -1,0 +1,12 @@
+{
+  "model": "opusplan",
+  "permissions": {
+    "deny": [
+      "Read(./datos_privados/**)",
+      "Edit(./datos_privados/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

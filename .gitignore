@@ -1,0 +1,17 @@
+# Datos sensibles: NUNCA a git
+datos_privados/
+*.xlsx
+*.xls
+*.csv
+!fixtures/**/*.xlsx
+.env
+.env.*
+!.env.example
+
+# Claude Code: config local personal
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
