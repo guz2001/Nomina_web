@@ -1,0 +1,14 @@
+# Datos sensibles: nunca dentro de la imagen
+.env
+.env.*
+!.env.example
+datos_privados/
+*.xlsx
+*.xls
+*.csv
+
+.git
+.claude
+.venv
+__pycache__/
+*.pyc
