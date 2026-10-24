@@ -12,10 +12,11 @@ Django 5 + plantillas + HTMX + Alpine.js · PostgreSQL 16 · Docker Compose · W
 django-simple-history (auditoría) · django-axes (anti fuerza bruta)
 
 ## Comandos
-<!-- Completar cuando exista docker-compose.yml -->
-- Levantar: `docker compose up -d`
-- Tests: `docker compose exec web python manage.py test`
-- Migraciones: `docker compose exec web python manage.py makemigrations && ... migrate`
+Entorno: Fedora + Podman rootless + docker-compose (vía `podman.socket`). Usar `podman compose`.
+- Levantar: `podman compose up -d` (estado: `podman compose ps`; salud: `podman inspect -f '{{.State.Health.Status}}' nomina-app-web-1`)
+- Tests: `podman compose exec web python manage.py test`
+- Migraciones: `podman compose exec web python manage.py makemigrations && podman compose exec web python manage.py migrate`
+- Primer uso: `cp .env.example .env` y poner SECRET_KEY y contraseña reales (`.env` nunca se versiona)
 
 ## Reglas de oro (no negociables)
 1. NUNCA leer, copiar ni mostrar datos reales (Excel reales, `.env`, `datos_privados/`).
