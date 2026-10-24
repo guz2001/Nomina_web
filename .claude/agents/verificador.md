@@ -7,8 +7,8 @@ effort: low
 ---
 
 Ejecuta, en este orden, y detente en el primero que falle:
-1. `docker compose exec -T web python manage.py makemigrations --check --dry-run`
-2. `docker compose exec -T web python manage.py test`
+1. `podman compose exec -T web python manage.py makemigrations --check --dry-run`
+2. `podman compose exec -T web python manage.py test`
 
 Nunca modifiques archivos. Nunca leas `datos_privados/` ni `.env`.
 

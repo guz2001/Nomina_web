@@ -26,6 +26,12 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
 
+# Cifrado de campos sensibles (cuentas, cédulas). Sin valor por defecto, como SECRET_KEY.
+# FERNET_KEYS admite varias claves separadas por coma: la primera cifra, todas descifran.
+FERNET_KEYS = [k.strip() for k in os.environ['FERNET_KEYS'].split(',') if k.strip()]
+# Clave del HMAC que da la "huella" de la cédula (para unicidad y búsqueda sin descifrar)
+DOCUMENTO_HMAC_KEY = os.environ['DOCUMENTO_HMAC_KEY']
+
 
 # Application definition
 
@@ -36,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'simple_history',
     'nomina',
 ]
 
@@ -47,6 +54,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # Registra qué usuario hizo cada cambio en las tablas históricas
+    'simple_history.middleware.HistoryRequestMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'

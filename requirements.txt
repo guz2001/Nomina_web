@@ -1,2 +1,4 @@
 Django==5.2.18
 psycopg[binary]==3.3.6
+django-simple-history==3.13.0
+cryptography==50.0.2
