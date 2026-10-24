@@ -27,6 +27,7 @@ Entorno: Fedora + Podman rootless + docker-compose (vía `podman.socket`). Usar 
 4. Cuentas bancarias y cédulas: campos de texto, cifrados. Nunca en logs.
 5. Dinero siempre `DecimalField`, jamás `float`.
 6. Pasos pequeños: un cambio → un test → explicación. No generar módulos completos de golpe.
+7. `dumpdata` exporta en claro. Respaldos solo con `pg_dump`; nunca `dumpdata` ni fixtures con datos reales.
 
 ## Cómo trabajar conmigo (el desarrollador está aprendiendo)
 - Responde en español.

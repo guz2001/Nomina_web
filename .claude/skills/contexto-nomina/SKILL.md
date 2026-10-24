@@ -48,3 +48,6 @@ Jornada máxima: 42 h semanales.
   motor de cálculo) y data_only=False (detectar fórmulas en celdas de entrada).
 - Hojas que no son nómina mensual (acta, liquidación planilla, ajustes SS): ignorar en MVP.
 - El periodo lo confirma el usuario al importar; avisar si no coincide con nombre de hoja/archivo.
+- Las cédulas del Excel llegan como int; nunca dejar que pasen por float (pierde dígitos y deja
+  "1234567.0"). `normalizar_documento()` acepta int/str y lanza ValueError si recibe float: el
+  importador debe convertir a int al leer la celda, no tragarse el error.
