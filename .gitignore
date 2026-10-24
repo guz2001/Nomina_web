@@ -15,3 +15,5 @@ datos_privados/
 __pycache__/
 *.pyc
 .venv/
+
+.gitscript
