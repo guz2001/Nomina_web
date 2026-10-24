@@ -1,4 +1,4 @@
 from .catalogos import Banco, Cargo
-from .personas import CuentaBancaria, Persona
+from .personas import Contrato, CuentaBancaria, Persona
 
-__all__ = ['Banco', 'Cargo', 'CuentaBancaria', 'Persona']
+__all__ = ['Banco', 'Cargo', 'Contrato', 'CuentaBancaria', 'Persona']

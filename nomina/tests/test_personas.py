@@ -223,7 +223,8 @@ class AdminPersonasTests(TestCase):
         respuesta = self.client.post(
             reverse('admin:nomina_persona_add'),
             {'tipo_documento': 'CC', 'numero_nuevo': '80.123.456', 'nombre_completo': 'Otra',
-             'cuentas-TOTAL_FORMS': 0, 'cuentas-INITIAL_FORMS': 0},
+             'cuentas-TOTAL_FORMS': 0, 'cuentas-INITIAL_FORMS': 0,
+             'contratos-TOTAL_FORMS': 0, 'contratos-INITIAL_FORMS': 0},
         )
         self.assertEqual(respuesta.status_code, 200)
         self.assertContains(respuesta, 'Ya existe una persona')

@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from simple_history.admin import SimpleHistoryAdmin
 
 from .fields import huella_documento
-from .models import Banco, Cargo, CuentaBancaria, Persona
+from .models import Banco, Cargo, Contrato, CuentaBancaria, Persona
 
 
 def formulario_solo_escritura(modelo, campo, etiqueta, widget):
@@ -64,6 +64,13 @@ class CuentaBancariaInline(admin.TabularInline):
         return False
 
 
+class ContratoInline(admin.TabularInline):
+    model = Contrato
+    extra = 0
+    fields = ('cargo', 'tipo_vinculacion', 'fecha_ingreso', 'fecha_retiro', 'observacion_retiro')
+    show_change_link = True
+
+
 @admin.register(Persona)
 class PersonaAdmin(SimpleHistoryAdmin):
     form = formulario_solo_escritura(
@@ -77,7 +84,7 @@ class PersonaAdmin(SimpleHistoryAdmin):
     list_display = ('nombre_completo', 'tipo_documento', 'documento_enmascarado')
     list_filter = ('tipo_documento',)
     search_fields = ('nombre_completo',)
-    inlines = [CuentaBancariaInline]
+    inlines = [CuentaBancariaInline, ContratoInline]
 
     @admin.display(description='Documento')
     def documento_enmascarado(self, obj):
@@ -109,3 +116,12 @@ class CuentaBancariaAdmin(SimpleHistoryAdmin):
     @admin.display(description='Número')
     def numero_enmascarado(self, obj):
         return obj.numero_enmascarado() if obj.pk else '-'
+
+
+@admin.register(Contrato)
+class ContratoAdmin(SimpleHistoryAdmin):
+    list_display = ('persona', 'cargo', 'tipo_vinculacion', 'fecha_ingreso', 'fecha_retiro')
+    list_filter = ('tipo_vinculacion', 'cargo')
+    list_select_related = ('persona', 'cargo')
+    search_fields = ('persona__nombre_completo',)
+    date_hierarchy = 'fecha_ingreso'
