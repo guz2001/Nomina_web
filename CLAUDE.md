@@ -28,6 +28,7 @@ Entorno: Fedora + Podman rootless + docker-compose (vía `podman.socket`). Usar 
 5. Dinero siempre `DecimalField`, jamás `float`.
 6. Pasos pequeños: un cambio → un test → explicación. No generar módulos completos de golpe.
 7. `dumpdata` exporta en claro. Respaldos solo con `pg_dump`; nunca `dumpdata` ni fixtures con datos reales.
+8. Los usuarios nunca se borran, se desactivan (`is_active=False`); borrar un usuario deja la auditoría sin autor.
 
 ## Cómo trabajar conmigo (el desarrollador está aprendiendo)
 - Responde en español.

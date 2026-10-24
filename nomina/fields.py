@@ -29,6 +29,14 @@ def huella_documento(numero):
     return huella_hmac(normalizar_documento(numero))
 
 
+def enmascarar(texto):
+    """'9876543210' → '****3210'. Si tiene 4 caracteres o menos no muestra ninguno."""
+    texto = texto or ''
+    if not texto:
+        return ''
+    return '****' + texto[-4:] if len(texto) > 4 else '****'
+
+
 class CampoCifrado(models.TextField):
     """TextField que guarda el valor cifrado con Fernet y lo devuelve descifrado.
 
