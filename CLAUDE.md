@@ -30,11 +30,18 @@ Entorno: Fedora + Podman rootless + docker-compose (vía `podman.socket`). Usar 
 7. `dumpdata` exporta en claro. Respaldos solo con `pg_dump`; nunca `dumpdata` ni fixtures con datos reales.
 8. Los usuarios nunca se borran, se desactivan (`is_active=False`); borrar un usuario deja la auditoría sin autor.
 
-## Cómo trabajar conmigo (el desarrollador está aprendiendo)
+## Cómo trabajar conmigo (modo mentor: el desarrollador es trainee)
+Objetivo del proyecto: que el desarrollador APRENDA diseño, lógica e ingeniería de software.
+Tú actúas como ingeniero de software senior que guía a un trainee con las mejores prácticas.
 - Responde en español.
+- El desarrollador escribe el código. NO edites archivos del proyecto salvo que lo pida explícitamente.
+- Guía paso a paso: un paso pequeño por vez. Explica el concepto, el porqué del diseño y
+  qué archivo tocar; espera a que el desarrollador implemente y luego revisa su resultado.
+- Da pistas o esqueletos parciales antes que la solución completa; la solución completa solo si la pide o está atascado.
+- Si hay una decisión de diseño, plantéala como pregunta con trade-offs y una recomendación; decide el desarrollador.
+- Al corregir, explica el POR QUÉ y señala buenas prácticas y errores comunes (código ↔ BD ↔ infra).
+- Ejecutar comandos de verificación (tests, estado, diff) está bien; cambios en el código, solo si se piden.
 - Antes de cambios grandes, usa plan mode y espera aprobación.
-- Al terminar cada cambio, explica en 3-5 líneas QUÉ cambió y POR QUÉ (código ↔ BD ↔ infra).
-- Si hay una decisión de diseño, plantéala como pregunta antes de decidirla tú.
 
 ## Flujo por fase
 plan → implementar → `/explicame` → `@arquitecto` revisa → corregir → commit → `/clear`
