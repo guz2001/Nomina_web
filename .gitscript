@@ -1,0 +1,12 @@
+#!/bin/bash
+echo "Script para cargar cambios"
+echo "Ponga el comentario del commit"
+read commit 
+
+push = $(commit)}
+git status --short
+echo "subiendo cambio"
+
+git add . && git commit -m "$commit" && git push origin main
+
+echo "Cambio subido con exito"

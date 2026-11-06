@@ -28,3 +28,22 @@ class Cargo(CatalogoNormalizado):
 
 class Banco(CatalogoNormalizado):
     pass
+
+
+class Concepto(models.Model):
+    """Tipo de línea de una liquidación. Cada concepto es una FILA, nunca una columna nueva."""
+
+    class Naturaleza(models.TextChoices):
+        DEVENGO = 'DEVENGO', 'Devengo'
+        DEDUCCION = 'DEDUCCION', 'Deducción'
+
+    # El código lo usan los cálculos y el importador: no se renombra una vez creado
+    codigo = models.CharField(max_length=30, unique=True)
+    nombre = models.CharField(max_length=100)
+    naturaleza = models.CharField(max_length=9, choices=Naturaleza.choices)
+
+    class Meta:
+        ordering = ['codigo']
+
+    def __str__(self):
+        return f'{self.codigo} · {self.nombre}'

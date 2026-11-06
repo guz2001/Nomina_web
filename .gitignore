@@ -16,4 +16,4 @@ __pycache__/
 *.pyc
 .venv/
 
-.gitscript
+ -gitscript

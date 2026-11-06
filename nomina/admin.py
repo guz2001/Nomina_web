@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from simple_history.admin import SimpleHistoryAdmin
 
 from .fields import huella_documento
-from .models import Banco, Cargo, Contrato, CuentaBancaria, Persona
+from .models import Banco, Cargo, Concepto, Contrato, CuentaBancaria, Periodo, Persona
 
 
 def formulario_solo_escritura(modelo, campo, etiqueta, widget):
@@ -125,3 +125,20 @@ class ContratoAdmin(SimpleHistoryAdmin):
     list_select_related = ('persona', 'cargo')
     search_fields = ('persona__nombre_completo',)
     date_hierarchy = 'fecha_ingreso'
+
+
+@admin.register(Concepto)
+class ConceptoAdmin(admin.ModelAdmin):
+    list_display = ('codigo', 'nombre', 'naturaleza')
+    list_filter = ('naturaleza',)
+    search_fields = ('codigo', 'nombre')
+
+    def get_readonly_fields(self, request, obj=None):
+        # El código lo referencia el código de cálculo: se fija al crear
+        return ('codigo',) if obj else ()
+
+
+@admin.register(Periodo)
+class PeriodoAdmin(admin.ModelAdmin):
+    list_display = ('__str__', 'anio', 'mes', 'tipo', 'estado')
+    list_filter = ('estado', 'tipo', 'anio')
