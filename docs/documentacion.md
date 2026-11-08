@@ -1,4 +1,4 @@
-# Documentación del proyecto — Sistema de Nómina
+    # Documentación del proyecto — Sistema de Nómina
 
 > Estado documentado: **Fase 2 en curso** (modelos para importar el histórico). Escrito el 2026-10-26.
 > Este documento describe lo que **existe hoy en el código**. Lo que falta aparece marcado como *pendiente*.
@@ -704,3 +704,5 @@ Primer uso: `cp .env.example .env` y rellenar `DJANGO_SECRET_KEY`, la contraseñ
 | **Números de cuenta y `float`** | Hoy no hay guarda contra `float` en cuentas, como sí la hay en cédulas |
 | **`.gitscript`** | Tiene errores de sintaxis (por ejemplo `push = $(commit)}`) y no funciona tal cual; está ignorado por git |
 | **Nombres de conceptos** | `HDF` y `RNDF` se nombraron según los factores del skill; confirmar con el contador |
+
+| Interfaz web con plantillas Django + HTMX + Alpine, y lógica de negocio solo en modelos/servicios (vistas delgadas) | 6 usuarios y solo navegador por ahora: una sola app es más simple de mantener y aprender. Al dejar la lógica fuera de las vistas, una futura app móvil solo requiere agregar una API (DRF) sobre el mismo backend, sin reescribirlo | API + frontend separado (React/Vue): dos apps y mucho JS para un móvil que hoy no es objetivo. Lógica dentro de las vistas: obligaría a copiar o extraer reglas al crear la API |
